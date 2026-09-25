@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Portafolio profesional
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Página única en español con React, TypeScript, CSS y Vite. Sin dependencias nuevas.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
+npm run build
+npm run lint
+npm run preview
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Personalización
+
+Edita `src/data/portfolio.ts`:
+
+- `name`, `introduction`, `about`, `approach` y `contactDescription` contienen textos de ejemplo.
+- Cambia `showDraftLabel` a `false` después de personalizar tu biografía.
+- En `contact`, reemplaza `null` por tu correo (sin `mailto:`), URL completas de GitHub y LinkedIn y la ruta real del CV. Los valores pendientes no generan enlaces.
+- Para el CV, añade el archivo real a `public/cv.pdf` y configura `cv: '/cv.pdf'`. Comprueba el archivo antes de publicar.
+- Añade a `projects` únicamente proyectos reales con `id`, `title`, `description`, `technologies` y opcionalmente `url`. Las tarjetas sustituyen automáticamente al estado vacío.
+- `technologies` contiene las categorías y tecnologías; no representa niveles de dominio ni experiencia acreditada.
+
+Los textos de interfaz están en `src/App.tsx`; los estilos globales en `src/index.css` y los del portafolio en `src/App.css`. Personaliza también el título inicial y la descripción de `index.html`. El título de la pestaña toma el nombre configurado al cargar React.
+
+## Vercel
+
+Importa el repositorio con el preset Vite, comando de compilación `npm run build` y directorio de salida `dist`. La navegación por anclas no requiere reglas de redirección. No se necesitan variables de entorno ni backend.
+
+## Accesibilidad
+
+Incluye enlace para saltar al contenido, secciones semánticas, foco visible, menú móvil con `aria-expanded` y cierre con Escape o al salir del menú, y respeto a `prefers-reduced-motion`.

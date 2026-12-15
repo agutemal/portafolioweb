@@ -1,17 +1,23 @@
 :root {
   font-family:Inter,'Segoe UI',Arial,sans-serif;
-  color:#182b3f;
-  background:#fafbf9;
+  color:#252844;
+  background:#fbfbfe;
   font-synthesis:none;
   text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   font-weight:400;
   line-height:1.6;
-  --ink:#182b3f;
-  --muted:#5e6b78;
-  --accent:#245dc2;
-  --line:#dce2e6;
+  --ink:#252844;
+  --muted:#62677b;
+  --accent:#9a9fcd;
+  --accent-deep:#6870aa;
+  --accent-ink:#59619f;
+  --accent-soft:#e7e8f3;
+  --accent-pale:#f5f5fa;
+  --surface:#fbfbfe;
+  --surface-alt:#f1f2f8;
+  --line:#d8d9e8;
 }
 
 * {
@@ -43,7 +49,7 @@ button {
 }
 
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible {
-  outline:3px solid #3273df;
+  outline:3px solid var(--accent-deep);
   outline-offset:5px;
 }
 
@@ -70,8 +76,8 @@ ul {
 }
 
 ::selection {
-  background:#c9dcfc;
-  color:#142b4c;
+  background:var(--accent-soft);
+  color:var(--ink);
 }
 
 section {
